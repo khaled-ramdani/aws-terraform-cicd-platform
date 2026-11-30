@@ -1,0 +1,25 @@
+# Secrets & Variables locales
+.env
+*.pem
+*.key
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Terraform (Critique : ne jamais pousser le state ni les providers)
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfplan
+
+# OS / IDE
+.DS_Store
+.vscode/
