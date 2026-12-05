@@ -38,3 +38,13 @@ resource "aws_subnet" "private_app" {
     Name = "${var.project_name}-private-app-${var.azs[count.index]}"
   }
 }
+resource "aws_subnet" "private_db" {
+  count             = length(var.azs)
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index + 21)
+  availability_zone = var.azs[count.index]
+
+  tags = {
+    Name = "${var.project_name}-private-db-${var.azs[count.index]}"
+  }
+}
